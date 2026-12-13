@@ -90,6 +90,7 @@ class BaseFormTester(BaseTester):
 
         soup = bs4.BeautifulSoup(response.content, features="html.parser")
 
+<<<<<<< HEAD
         # Все формы на странице
         forms = soup.find_all("form")
         if not forms:
@@ -115,6 +116,13 @@ class BaseFormTester(BaseTester):
         form_tag = candidates[0]
         self._form_tag = form_tag
 
+=======
+        form_tag = soup.find("form")
+        if not form_tag:
+            raise FormTagMissingException()
+
+        self._form_tag = form_tag
+>>>>>>> 4088383 (Первый коммит: django-sprint4)
         self._action = self._form_tag.get("action", "") or (
             response.request["PATH_INFO"]
         )

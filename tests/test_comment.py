@@ -1,13 +1,19 @@
 import datetime
 import random
+<<<<<<< HEAD
 import re
+=======
+>>>>>>> 4088383 (Первый коммит: django-sprint4)
 from http import HTTPStatus
 from typing import Tuple, Any, Type, List, Union
 
 import django.test.client
 import pytest
 import pytz
+<<<<<<< HEAD
 from django.conf import settings
+=======
+>>>>>>> 4088383 (Первый коммит: django-sprint4)
 from django.db.models import TextField, DateTimeField, ForeignKey, Model
 from django.forms import BaseForm
 from django.utils import timezone
@@ -61,6 +67,7 @@ def test_comment_created_at(comment, CommentModelAdapter):
     )
 
 
+<<<<<<< HEAD
 def test_link_order_in_comment_template():
     expected_template_dir = settings.BASE_DIR / "templates"
     assert expected_template_dir.is_dir(), (
@@ -90,6 +97,8 @@ def test_link_order_in_comment_template():
     )
 
 
+=======
+>>>>>>> 4088383 (Первый коммит: django-sprint4)
 def create_comment_creation_forms(
         creation_tester: CreateCommentFormTester,
         Form: Type[BaseForm],
@@ -240,7 +249,10 @@ def test_comment(
     ).test_delete_item(
         qs=item_to_delete_adapter.item_cls.objects.all(),
         delete_url_addr=delete_url_addr,
+<<<<<<< HEAD
         only_base_form=True,
+=======
+>>>>>>> 4088383 (Первый коммит: django-sprint4)
     )
 
     status_404_on_edit_deleted_comment_err_msg = (

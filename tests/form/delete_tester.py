@@ -2,7 +2,10 @@ from abc import abstractmethod
 from typing import Set, Tuple, Optional, Union
 
 from django.db.models import QuerySet, Model
+<<<<<<< HEAD
 from django.forms import Form
+=======
+>>>>>>> 4088383 (Первый коммит: django-sprint4)
 from django.http import HttpResponse
 
 from conftest import TitledUrlRepr
@@ -63,7 +66,11 @@ class DeleteTester(BaseTester):
         return redirect_to_page_repr
 
     def test_delete_item(
+<<<<<<< HEAD
         self, qs: QuerySet, delete_url_addr: str, only_base_form: bool = False
+=======
+        self, qs: QuerySet, delete_url_addr: str
+>>>>>>> 4088383 (Первый коммит: django-sprint4)
     ) -> HttpResponse:
         instances_before: Set[Model] = set(qs.all())
 
@@ -95,7 +102,10 @@ class DeleteTester(BaseTester):
             delete_url_addr,
             self._item_adapter,
             qs=qs,
+<<<<<<< HEAD
             only_base_form=only_base_form,
+=======
+>>>>>>> 4088383 (Первый коммит: django-sprint4)
         )
         assert can_delete, self.successful_delete_error
 
@@ -112,6 +122,7 @@ class DeleteTester(BaseTester):
         delete_url,
         item_to_delete_adapter,
         qs: QuerySet,
+<<<<<<< HEAD
         only_base_form: bool = False,
     ) -> Tuple[Optional[bool], Optional[HttpResponse]]:
         if only_base_form:
@@ -132,6 +143,9 @@ class DeleteTester(BaseTester):
                     "для удаления комментариев не задавайте значение атрибута "
                     "класса `form_class`."
                 )
+=======
+    ) -> Tuple[Optional[bool], Optional[HttpResponse]]:
+>>>>>>> 4088383 (Первый коммит: django-sprint4)
         response = submitter.test_submit(url=delete_url, data={})
         deleted = qs.filter(id=item_to_delete_adapter.id).first() is None
         return deleted, response
